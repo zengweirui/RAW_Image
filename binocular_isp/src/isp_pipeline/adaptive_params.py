@@ -43,5 +43,23 @@ def classify_scene(img, brightness_thresh=BRIGHTNESS_THRESH, contrast_thresh=CON
 
 
 def get_srgb_overrides(img):
-    """根据图像内容返回管线 srgb 参数覆盖（可直接喂给 simple_tone_map / unsharp）"""
+    """根据图像内容返回管线 srgb 参数覆盖（可直接喂给 simple_tone_map / unsharp）。
+    RAW 域参数组（管线 RAW 输出调优而来，见实验四/五）。"""
     return dict(PARAMS[classify_scene(img)])
+
+
+def get_jpg_overrides(img):
+    """JPG 域场景参数（对相机已处理图像做二次处理时使用）。
+
+    与 RAW 域的区别: 相机 JPG 已提亮过，暗光场景再提亮 1 档会放大噪声、
+    检测反而退步（实测 -0.009）。JPG 域暗光按亮度分级提亮:
+      灰度均值 <45 (重度暗, 含受益于提亮的暗雾天) → 保留提亮1档
+      灰度均值 45~70 (轻度暗, 纯暗光)           → 只提亮0.26档(增益1.2, 实测最优)
+    来源: dark_jpg_gain_sweep.py + 对称对比实验（v_adapt 口径）。
+    """
+    scene = classify_scene(img)
+    p = dict(PARAMS[scene])
+    if scene == 'lowlight':
+        gray_mean = float(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).mean())
+        p['exposure_bias'] = 1.0 if gray_mean < 45.0 else 0.26
+    return p
