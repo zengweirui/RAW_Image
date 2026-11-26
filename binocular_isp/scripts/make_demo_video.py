@@ -259,7 +259,7 @@ def main():
         print(f'  {c}: 传统 TP/FP={agg[c]["t"][0]}/{agg[c]["t"][1]} (P={pt:.3f})   现阶段 TP/FP={agg[c]["c"][0]}/{agg[c]["c"][1]} (P={pc:.3f})')
 
     # 视频
-    out_dir = project_root / 'data/output_video'
+    out_dir = project_root / 'data/output/videos'
     out_dir.mkdir(parents=True, exist_ok=True)
     w, h = 1280, 720
     vw = cv2.VideoWriter(str(out_dir / 'trad_vs_adaptive_demo_v2.mp4'),

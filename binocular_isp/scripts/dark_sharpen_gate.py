@@ -59,7 +59,7 @@ def main():
                                              'AODRaw/annotations/test_annotations_downsample_scale3_bbox_min_size32.json'))
     parser.add_argument('--img-dir', default=str(project_root.parent /
                                                  'AODRaw_downsampled_srgb/AODRaw/images_downsampled_srgb'))
-    parser.add_argument('--trained', default=str(project_root / 'data/best_v2.pt'))
+    parser.add_argument('--trained', default=str(project_root / 'data/models/best_v2.pt'))
     args = parser.parse_args()
 
     ann = json.load(open(args.ann, encoding='utf-8'))
@@ -117,7 +117,7 @@ def main():
     print(f'      提亮1档={results["gain"]:.3f} (Δ{results["gain"]-results["raw"]:+.3f}) | '
           f'提亮+门控锐化={results["gain_gated"]:.3f} (Δ{results["gain_gated"]-results["raw"]:+.3f})')
 
-    out_dir = project_root / 'data/output/benchmark'
+    out_dir = project_root / 'data/output/exp04_dark_study'
     json.dump(results, open(out_dir / 'dark_gate_sharpen.json', 'w', encoding='utf-8'),
               indent=2, ensure_ascii=False)
 

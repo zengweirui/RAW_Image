@@ -64,7 +64,7 @@ def main():
                                              'AODRaw/annotations/test_annotations_downsample_scale3_bbox_min_size32.json'))
     parser.add_argument('--img-dir', default=str(project_root.parent /
                                                  'AODRaw_downsampled_srgb/AODRaw/images_downsampled_srgb'))
-    parser.add_argument('--trained', default=str(project_root / 'data/best_v2.pt'))
+    parser.add_argument('--trained', default=str(project_root / 'data/models/best_v2.pt'))
     args = parser.parse_args()
 
     ann = json.load(open(args.ann, encoding='utf-8'))
@@ -150,7 +150,7 @@ def main():
         results[cond] = ap
         print(f'  {cond}: 自适应={ap["adaptive"]:.3f}  固定={ap["fixed"]:.3f}  原图={ap["raw"]:.3f}')
 
-    out_dir = project_root / 'data/output/benchmark'
+    out_dir = project_root / 'data/output/exp05_adaptive'
     out_dir.mkdir(parents=True, exist_ok=True)
     json.dump(results, open(out_dir / 'adaptive_compare.json', 'w', encoding='utf-8'),
               indent=2, ensure_ascii=False)

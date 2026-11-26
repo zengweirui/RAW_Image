@@ -15,11 +15,21 @@
 import cv2
 import numpy as np
 
-# 各场景的管线参数组（对应 pipeline_config.yaml 的 srgb 字段）
+# 各场景的管线参数组（JPG 域，v_adapt 训练与演示口径——勿动，动则需重训 v_adapt）
 PARAMS = {
     'lowlight': dict(exposure_bias=1.0, contrast=1.0, sharpen_strength=0.0),   # 暗光: 只提亮
     'weather':  dict(exposure_bias=0.7, contrast=1.3, sharpen_strength=2.0),   # 雨/雾: 强锐化
     'normal':   dict(exposure_bias=0.3, contrast=1.2, sharpen_strength=1.0),   # 正常: 温和
+}
+
+# RAW 域参数组（RAW 管线输出用，五方对比"自研"列口径，可独立调优）
+RAW_PARAMS = {
+    # 暗光: filmic S 曲线（阴影提升+高光滚降 ≈ 简化 DRO）+ 提亮 0.7 档 + 轻度对比
+    # 来源: 五方对比雨天专项（2026-11-04）——线性+提亮1.0 在暗雨上 0.476，
+    #       filmic+0.7+对比1.1 达 0.693（追平相机直出 0.712），暗光 0.527 ≈ 相机 0.524
+    'lowlight': dict(exposure_bias=0.7, contrast=1.1, sharpen_strength=0.0, tone_method='filmic'),
+    'weather':  dict(exposure_bias=0.7, contrast=1.3, sharpen_strength=2.0, tone_method='linear'),
+    'normal':   dict(exposure_bias=0.3, contrast=1.2, sharpen_strength=1.0, tone_method='linear'),
 }
 
 BRIGHTNESS_THRESH = 70.0   # 灰度均值阈值（暗光判别）

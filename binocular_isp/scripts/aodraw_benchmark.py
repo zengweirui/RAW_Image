@@ -129,10 +129,10 @@ def main():
                         help='第三方ISP输出目录(如TA-ISP推理结果), 参与四方对比')
     parser.add_argument('--zip', default=str(project_root.parent / 'AODRaw_test.zip'))
     parser.add_argument('--ann', default=str(project_root.parent / 'AODRaw_annotations/AODRaw/annotations/test_annotations.json'))
-    parser.add_argument('--weights', default=str(project_root / 'data/yolov8n.pt'))
+    parser.add_argument('--weights', default=str(project_root / 'data/models/yolov8n.pt'))
     args = parser.parse_args()
 
-    out = project_root / 'data' / 'output' / 'benchmark'
+    out = project_root / 'data' / 'output' / 'exp06_fourway'
     work = project_root / 'data' / 'input' / 'aodraw_bench'
     out.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)

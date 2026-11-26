@@ -94,6 +94,16 @@ class ISPPipeline:
         # 2. 去马赛克
         rgb = self.demosaicer(data, bayer_pattern)
 
+        # 2.5 线性域局部色调映射（DRO 类，结构性改进实验，默认关闭）
+        dro_cfg = self.config.get('isp', {}).get('dro', {})
+        if dro_cfg.get('enabled', False):
+            from .local_tone_map import apply_dro
+            rgb = apply_dro(
+                rgb.astype(np.float32) / (self.preprocessor.white_level or 65535.0),
+                strength=dro_cfg.get('strength', 0.5),
+                sigma=dro_cfg.get('sigma', 16.0),
+            ) * (self.preprocessor.white_level or 65535.0)
+
         # 3. 色彩校正 + Gamma
         srgb_cfg = self.config.get('isp', {}).get('srgb', {})
         srgb = self.color_corrector(

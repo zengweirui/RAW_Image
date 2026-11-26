@@ -1,0 +1,9 @@
+{
+  "baseline_m": 0.5327254279298227,
+  "valid_pixel_ratio": 0.7368631239935588,
+  "depth_median_m": 20.098379135131836,
+  "disparity_mean_px": 28.215131759643555,
+  "gt_bad_pixel_ratio_3px": 0.07689009575532371,
+  "gt_mae_px": 1.1623387336730957,
+  "gt_eval_pixels": 69970
+}

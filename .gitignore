@@ -1,32 +1,43 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-binocular_isp/data/output/
-binocular_isp/data/output_video/
-binocular_isp/data/input/
-binocular_isp/data/test_*.mp4
-binocular_isp/data/bus.jpg
-binocular_isp/configs/kitti/
-binocular_isp/data/synthetic_checkerboard/calibration_result.yaml
-*.pt
-*.log
 
-# 大型公开数据集（仓库根目录，防止误提交上百GB文件）
+# 大型公开数据集与 SDK（仓库根目录，防止误提交上百GB文件）
 /AODRaw*
 /data_scene_flow*
-/bus.jpg
-/runs/
-/SpinnakerSDK*
+/data_object_*.zip
+/devkit_object.zip
 /spinnaker_python*
+/runs/
+/bus.jpg
 
-# 数据传输临时产物
-/part_*
-/AODRaw_images.tar.gz
-/*.md5
+# 输入数据缓存（A_* 扫参中间渲染，体积大）
+binocular_isp/data/input/
 
-# 个人实验脚本与测试图（不入库）
-/infer.py
-/fix_yaml.py
-/00000111*.jpg
-/00000111*.JPG
-分割上传/
+# 视频：只保留最终演示视频
+binocular_isp/data/output/videos/
+!binocular_isp/data/output/videos/
+binocular_isp/data/output/videos/*
+!binocular_isp/data/output/videos/trad_vs_adaptive_demo_v2.mp4
+
+# 官方第三方大权重（>100MB 单文件限制，且为公开下载物）
+binocular_isp/data/models/pretrained/
+
+# 中间实验图像 dump（负面结果的图像产物，记录见日志/CSV/文档）
+binocular_isp/data/output/exp08_fiveway/ispnet32_v2/
+binocular_isp/data/output/exp08_fiveway/ispnet32_adapted/
+binocular_isp/data/output/exp08_fiveway/ispnet32_task/
+
+# 第三方论文 PDF 与超大文件（版权与体积考虑，清单保留在 docs/README_参考文献.md）
+docs/参考文献/
+docs/参考资料/
+docs/初始文章.pdf
+
+# 旧目录残留
+binocular_isp/data/output_video/
+binocular_isp/data/synthetic_checkerboard/calibration_result.yaml
+binocular_isp/configs/kitti/
+
+# 运行日志
+*.log
+/Data_Source/
